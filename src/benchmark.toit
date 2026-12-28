@@ -4,8 +4,11 @@
 
 import system show process-stats
 
-// Utility for measuring execution time and memory allocations for a block
-// and then printing the results.
+/**
+Runs the $block and prints how long it takes and how much memory it allocates.
+
+If there is more than one of the $iterations, the results are for one of them.
+*/
 log-execution-time name/string --iterations/int=1 --allocations/bool=true [block] -> none:
   assert: iterations > 0
   stats := List 5

@@ -1,7 +1,7 @@
 // Copyright (C) 2025 Toit contributors.
 // Copyright (C) 2001 Python Software Foundation; All Rights Reserved
 // Use of this source code is governed by the license of Python, which can be
-// found in the licenses/PSF-2.0.txt file.
+// found in the NOTICE file.
 
 // This is a Toit implementation of the Pystone benchmark from:
 //

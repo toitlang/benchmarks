@@ -35,6 +35,9 @@ import benchmarks.richards
 main: richards.main
 ```
 
+Some of the benchmarks have the same name as a library, so give them a prefix of
+their own, as in `import benchmarks.json as json-benchmark`.
+
 ## Folders
 
 | Folder | What it has |
@@ -47,14 +50,15 @@ main: richards.main
 ## Licenses
 
 Most of the benchmarks are written for this project and have the MIT license in
-[LICENSE](LICENSE). These are ports and have the licenses of the originals:
+[LICENSE](LICENSE). These are ports and have the licenses of the originals, which
+are in [NOTICE](NOTICE):
 
 | Files | Origin | License |
 |---|---|---|
 | `src/richards.toit`, `python/richards.py` | V8's Richards | BSD, in the files |
-| `src/splay.toit` | [Octane](https://github.com/chromium/octane)'s Splay | BSD, in the file and in [licenses](licenses/BSD-3-Clause-octane.txt) |
+| `src/splay.toit` | [Octane](https://github.com/chromium/octane)'s Splay | BSD, in the file |
 | `src/navierstokes.toit` | Octane's NavierStokes, with a solver by Oliver Hunt | MIT, in the file |
-| `src/pystone.toit`, `python/pystone.py` | Pystone from CPython | [PSF 2.0](licenses/PSF-2.0.txt) |
+| `src/pystone.toit`, `python/pystone.py` | Pystone from CPython | PSF 2.0 |
 
 There is no DeltaBlue, because its license is the GPL. `src/constraints.toit` is a
 constraint solver with the same kind of code, but it is written for this project
