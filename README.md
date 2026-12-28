@@ -42,7 +42,7 @@ main: richards.main
 | `src` | The benchmarks, and `benchmark.toit`, which measures time and memory. |
 | `gold` | What the benchmarks print. Every benchmark has a file here. |
 | `tools` | `run.toit`, which runs the benchmarks. |
-| `toit`, `python` | Richards, DeltaBlue and Pystone, set up to compare Toit to Python and MicroPython. Run `toit pkg install` in `toit` first. |
+| `toit`, `python` | Richards, Constraints and Pystone, set up to compare Toit to Python and MicroPython. Run `toit pkg install` in `toit` first. |
 
 ## Licenses
 
@@ -51,12 +51,11 @@ Most of the benchmarks are written for this project and have the MIT license in
 
 | Files | Origin | License |
 |---|---|---|
-| `src/deltablue.toit`, `python/deltablue.py` | V8's DeltaBlue, which comes from GNU Smalltalk | [GPL 2.0](licenses/GPL-2.0.txt) or later |
-| `src/richards.toit` | V8's Richards | BSD, in the file |
+| `src/richards.toit`, `python/richards.py` | V8's Richards | BSD, in the files |
 | `src/splay.toit` | [Octane](https://github.com/chromium/octane)'s Splay | BSD, in the file and in [licenses](licenses/BSD-3-Clause-octane.txt) |
 | `src/navierstokes.toit` | Octane's NavierStokes, with a solver by Oliver Hunt | MIT, in the file |
-| `src/pystone.toit`, `python/pystone.py` | Pystone from CPython | See the files |
-| `python/richards.py` | Mario Wolczko's Richards | See the file |
+| `src/pystone.toit`, `python/pystone.py` | Pystone from CPython | [PSF 2.0](licenses/PSF-2.0.txt) |
 
-A program that imports `benchmarks.deltablue` contains GPL code. The other
-benchmarks don't use it.
+There is no DeltaBlue, because its license is the GPL. `src/constraints.toit` is a
+constraint solver with the same kind of code, but it is written for this project
+and uses another algorithm.

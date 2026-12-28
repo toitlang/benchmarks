@@ -35,13 +35,17 @@
 // Martin Richards.
 
 main:
-  300.repeat: run-richards
+  total := 0
+  300.repeat: total += run-richards
+  print total
 
 /**
 The Richards benchmark simulates the task dispatcher of an
   operating system.
+
+Returns how many times tasks were put on hold and packets were queued.
 */
-run-richards:
+run-richards -> int:
   scheduler := Scheduler
   scheduler.add-idle-task ID-IDLE 0 null COUNT
 
@@ -64,8 +68,9 @@ run-richards:
 
   scheduler.schedule
 
-  assert: scheduler.queue-count == EXPECTED-QUEUE-COUNT
-  assert: scheduler.hold-count == EXPECTED-HOLD-COUNT
+  if scheduler.queue-count != EXPECTED-QUEUE-COUNT or scheduler.hold-count != EXPECTED-HOLD-COUNT:
+    throw "Wrong result"
+  return scheduler.queue-count + scheduler.hold-count
 
 /**
 These constants specify how many times a packet is queued and

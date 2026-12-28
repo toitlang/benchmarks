@@ -1,4 +1,7 @@
 // Copyright (C) 2025 Toit contributors.
+// Copyright (C) 2001 Python Software Foundation; All Rights Reserved
+// Use of this source code is governed by the license of Python, which can be
+// found in the licenses/PSF-2.0.txt file.
 
 // This is a Toit implementation of the Pystone benchmark from:
 //
@@ -33,6 +36,9 @@ FALSE ::= false
 
 main:
   100.repeat: pystones --loops=LOOPS
+  // These are the values that Dhrystone, where Pystone comes from, checks.
+  print "$IntGlob $BoolGlob $(%c Char1Glob) $(%c Char2Glob) $Array1Glob[8] $Array2Glob[8][7]"
+  print "$PtrGlb.Discr $PtrGlb.EnumComp $PtrGlb.IntComp $PtrGlb.StringComp"
 
 pystones --loops=LOOPS:
   return Proc0 loops
