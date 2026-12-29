@@ -1,0 +1,33 @@
+name: CI
+
+on:
+  push:
+    branches: [ "**" ]
+  workflow_call:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    strategy:
+      matrix:
+        os: [ ubuntu-latest, macos-latest ]
+
+    runs-on: ${{ matrix.os }}
+
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: toitlang/action-setup@v1
+
+      - name: Check what the benchmarks print
+        run: |
+          toit pkg install --project-root=tools
+          toit run tools/run.toit -- --check
+
+      - name: Check the programs that compare to other languages
+        run: |
+          cd toit
+          toit pkg install
+          for program in *.toit; do toit run -O2 $program; done

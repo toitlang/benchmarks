@@ -1,0 +1,5 @@
+name: benchmarks
+description: Benchmarks for the Toit compiler and runtime.
+license: MIT
+environment:
+  sdk: ^2.0.0

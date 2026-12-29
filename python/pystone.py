@@ -29,6 +29,10 @@ Version History:
                 of different versions can't be compared directly.
 """
 
+# Copyright (C) 2001 Python Software Foundation; All Rights Reserved
+# Use of this source code is governed by the license of Python, which can be
+# found in the NOTICE file.
+
 # Support running on MicroPython added by Toit.
 
 import sys
